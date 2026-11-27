@@ -18,6 +18,8 @@ python -m pip install --upgrade pip
 pip install numpy pandas
 pip install dgl -f https://data.dgl.ai/wheels/repo.html
 pip install torch deepchem rdkit pyinstaller
+# deepchem 的 AttentiveFP 在运行时才 import dgllife（可选依赖），必须显式安装
+pip install dgllife==0.3.2
 
 rm -rf "$DIST_DIR" build_rt_mac
 pyinstaller --noconfirm --clean \

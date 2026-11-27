@@ -30,6 +30,9 @@ jobs:
           pip install torchdata==0.7.0
           python -c "import dgl; print('dgl import OK:', dgl.__version__)"
           pip install deepchem rdkit pyinstaller
+          # dgllife is an optional deepchem dependency required by AttentiveFP
+          pip install dgllife==0.3.2
+          python -c "import dgllife; print('dgllife import OK:', dgllife.__version__)"
 
       - name: Build app bundle
         run: |

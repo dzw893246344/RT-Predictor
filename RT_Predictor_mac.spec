@@ -14,6 +14,9 @@ datas += [
 
 tmp_ret = collect_all('dgl')
 datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
+# AttentiveFP imports dgllife lazily at runtime, so it must be collected explicitly
+tmp_ret = collect_all('dgllife')
+datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
 tmp_ret = collect_all('torch')
 datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
 tmp_ret = collect_all('deepchem')
