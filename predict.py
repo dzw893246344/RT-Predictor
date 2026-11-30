@@ -20,8 +20,10 @@ class AttentiveFPModelWrapper:
     """
 
     def __init__(self, model_dir="AttentiveModel"):
-        self.model_dir = model_dir
-        self.config_file = os.path.join(model_dir, "model_config.json")
+        # 统一转成绝对路径：macOS .app 启动时工作目录是只读的 "/"，
+        # deepchem 若拿到相对路径会尝试在当前目录下创建模型文件夹而失败。
+        self.model_dir = os.path.abspath(model_dir)
+        self.config_file = os.path.join(self.model_dir, "model_config.json")
         self.model = None
 
     def load_model(self):
@@ -59,6 +61,10 @@ class AttentiveFPModelWrapper:
         if nb_epoch:
             print(f"  - 训练轮数: {nb_epoch}")
 
+        # model_config.json 里记录的是训练时的相对路径（如 AttentiveModel_RP_6min），
+        # 必须用实际传入的模型目录覆盖，否则 deepchem 会基于当前工作目录创建目录；
+        # macOS .app 的 cwd 为只读的 "/"，会抛 Read-only file system。
+        config["model_dir"] = self.model_dir
         # 创建模型并恢复权重
         self.model = dc.models.AttentiveFPModel(**config)
         self.model.restore()
