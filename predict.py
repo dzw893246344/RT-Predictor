@@ -61,6 +61,19 @@ class AttentiveFPModelWrapper:
         if nb_epoch:
             print(f"  - 训练轮数: {nb_epoch}")
 
+        # DGL 不支持 Apple MPS：deepchem 在 macOS 上会自动选择 mps 设备，
+        # 但 dgl.batch(...).to('mps') 会抛 KeyError: 'mps'，导致每个分子都预测失败。
+        # 因此只要检测到 MPS（且配置没有显式指定其它可用设备），就强制使用 CPU。
+        configured_device = config.get("device")
+        if configured_device in (None, "", "mps"):
+            try:
+                import torch
+                if torch.backends.mps.is_available():
+                    config["device"] = torch.device("cpu")
+                    print("检测到 Apple MPS，但 DGL 不支持 MPS，已切换为 CPU 运行")
+            except Exception:
+                pass
+
         # model_config.json 里记录的是训练时的相对路径（如 AttentiveModel_RP_6min），
         # 必须用实际传入的模型目录覆盖，否则 deepchem 会基于当前工作目录创建目录；
         # macOS .app 的 cwd 为只读的 "/"，会抛 Read-only file system。
