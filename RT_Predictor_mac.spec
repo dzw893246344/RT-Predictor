@@ -55,7 +55,7 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name='RT_Predictor_v3.1',
+    name='RT_Predictor_v3.2',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -75,15 +75,17 @@ coll = COLLECT(
     strip=False,
     upx=False,
     upx_exclude=[],
-    name='RT_Predictor_v3.1',
+    name='RT_Predictor_v3.2',
 )
 
 app = BUNDLE(
     coll,
-    name='RT_Predictor_v3.1.app',
+    name='RT_Predictor_v3.2.app',
     info_plist={
         'CFBundleName': 'RT_Predictor',
         'CFBundleDisplayName': 'RT Predictor',
+        'CFBundleShortVersionString': '3.2',
+        'CFBundleVersion': '3.2',
         'NSHighResolutionCapable': True,
     },
 )

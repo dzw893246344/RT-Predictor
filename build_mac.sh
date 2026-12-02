@@ -27,7 +27,7 @@ pyinstaller --noconfirm --clean \
     --workpath build_rt_mac \
     RT_Predictor_mac.spec
 
-codesign --force --deep --sign - "$DIST_DIR/RT_Predictor.app" || true
+codesign --force --deep --sign - "$DIST_DIR/RT_Predictor_v3.2.app" || true
 
 echo
-echo "构建完成: $(pwd)/$DIST_DIR/RT_Predictor.app"
+echo "构建完成: $(pwd)/$DIST_DIR/RT_Predictor_v3.2.app"

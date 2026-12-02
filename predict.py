@@ -330,7 +330,8 @@ def process_data(
         return '是' if 1.0 <= rt <= 5.0 else '否'
 
     result_df['是否可定制'] = [is_customizable(x) for x in result_df[output_column]]
-    del result_df[output_column]
+    # v3.2: keep the predicted RT column in the output
+    # del result_df[output_column]
     # 统计成功率
     success_count = total_compounds - len(error_records)
     print("-" * 50)
@@ -372,7 +373,7 @@ def main(args):
         args: 命令行参数或参数对象
     """
     print("=" * 60)
-    print("    AttentiveFP 保留时间预测系统")
+    print("    AttentiveFP 保留时间预测系统 v3.2")
     print("=" * 60)
 
     # 加载模型（使用包装器，自动获取配置）

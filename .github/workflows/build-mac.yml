@@ -41,9 +41,9 @@ jobs:
       - name: Package zip
         run: |
           cd RT_Predictor_mac
-          zip -qry RT_Predictor_v3.1_${{ matrix.arch }}.zip RT_Predictor_v3.1.app
+          zip -qry RT_Predictor_v3.2_${{ matrix.arch }}.zip RT_Predictor_v3.2.app
 
       - uses: actions/upload-artifact@v4
         with:
-          name: RT_Predictor-v3.1-${{ matrix.arch }}
-          path: RT_Predictor_mac/RT_Predictor_v3.1_*.zip
+          name: RT_Predictor-v3.2-${{ matrix.arch }}
+          path: RT_Predictor_mac/RT_Predictor_v3.2_*.zip
